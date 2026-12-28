@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1820">
+<title>口腔科医院感染管理 · 手机热点导览</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<div id="start" class="hidden">
+  <div class="start-box">
+    <span class="start-badge">口腔科 · VR 课程网页版</span>
+    <h1 id="start-title">口腔科医院感染管理</h1>
+    <p id="start-sub">依据原 VR 培训项目的旁白、教学要点与科室平面图生成。<br>手机浏览器即可逐区学习、点击热点查看规范与实物照片。</p>
+    <div class="start-stats">
+      <div><b id="stat-rooms">7</b><span>导览区域</span></div>
+      <div><b id="stat-hotspots">29</b><span>交互热点</span></div>
+      <div><b>73</b><span>段原声旁白</span></div>
+    </div>
+    <button class="primary" id="btn-start">开始学习</button>
+    <div class="start-note">点击开始以启用语音旁白 · 学习进度自动保存在本机</div>
+  </div>
+</div>
+
+<header>
+  <div class="head-row">
+    <div class="head-title"><b id="room-title">大厅导览</b><span id="room-sub">加载中…</span></div>
+    <button class="icon-btn" id="btn-progress" title="学习进度">📊</button>
+    <button class="icon-btn" id="btn-map" title="科室平面图">🗺️</button>
+  </div>
+  <div class="progress"><i id="progress-bar"></i></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="view-switch">
+    <button class="seg active" id="view-scene">场景图</button>
+    <button class="seg" id="view-map">科室平面图</button>
+  </div>
+</header>
+
+<main>
+  <div class="stage" id="stage">
+    <div class="stage-canvas" id="stage-canvas"></div>
+    <div class="pano-hint hidden" id="pano-hint">左右拖动环视全景</div>
+    <div class="ref-badge hidden" id="ref-badge">附录 B 分类表已展开 · 点击查看</div>
+    <div class="stage-caption"><span id="stage-caption"></span></div>
+  </div>
+</main>
+
+<div class="player">
+  <div class="subtitle" id="subtitle"><em>点击场景中的热点开始学习</em></div>
+  <div class="seek-row"><span id="time-now">00:00</span>
+    <input class="seek" id="seek" type="range" min="0" max="1000" value="0">
+    <span id="time-total">00:00</span></div>
+  <div class="controls">
+    <div class="ctrl-group">
+      <button class="ctrl" id="btn-speed" title="播放速度">1.0×</button>
+      <button class="ctrl" id="btn-subs" title="字幕开关">字幕</button>
+    </div>
+    <div class="ctrl-group">
+      <button class="ctrl" id="btn-prev" title="上一段语音">⏮</button>
+      <button class="ctrl play" id="btn-play" title="播放/暂停">▶</button>
+      <button class="ctrl" id="btn-next" title="下一段语音">⏭</button>
+    </div>
+    <button class="ctrl" id="btn-finish" title="完成本区">完成本区 →</button>
+  </div>
+</div>
+
+<div id="sheet" class="hidden">
+  <div class="sheet-panel">
+    <div class="sheet-head">
+      <div><h2 id="sheet-title"></h2><div class="sub" id="sheet-sub"></div></div>
+      <button class="icon-btn" id="sheet-close">✕</button>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
+
+<div id="lightbox" class="hidden"><button class="close" id="lightbox-close">✕</button><img id="lightbox-img" alt=""></div>
+<div id="toast"></div>
+<audio id="audio" preload="none"></audio>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
